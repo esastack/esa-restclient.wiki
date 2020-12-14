@@ -1,6 +1,6 @@
 * [[Home|Home]]
 * Reference Doc(English)
-* [Reference Doc(Chinese)]()
+* Reference Doc(Chinese)
   + [[Interceptor|Interceptor_zh_cn]]
   + [Filter]()
   + [DNS解析扩展]()
