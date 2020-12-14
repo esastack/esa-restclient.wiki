@@ -1,7 +1,7 @@
 * [Home]()
 * Reference Doc(English)
 * [Reference Doc(Chinese)]()
-  + [Interceptor]()
+  + [[Interceptor|Interceptor_zh_cn]]
   + [Filter]()
   + [DNS解析扩展]()
   + [自定义响应处理]()
