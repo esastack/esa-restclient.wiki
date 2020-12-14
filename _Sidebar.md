@@ -1,4 +1,4 @@
-* [Home]()
+* [[Home|Home]]
 * Reference Doc(English)
 * [Reference Doc(Chinese)]()
   + [[Interceptor|Interceptor_zh_cn]]
