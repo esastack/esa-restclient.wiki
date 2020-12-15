@@ -17,7 +17,7 @@ It's so easy to get start with `ESA HttpClient`.
 #### Step one: Add dependency
 ```xml
 <dependency>
-    <groupId>com.github.esastack</groupId>
+    <groupId>io.esastack</groupId>
     <artifactId>httpclient</artifactId>
     <version>${esa-httpclient.version}</version>
 </dependency>
