@@ -12,7 +12,7 @@ final HttpClient client = HttpClient.ofDefault();
 final HttpRequest request = HttpRequest.post("http://127.0.0.1:8080/abc")
         .file(new File("xxxxx")).build();
 
-HttpResponse response = client.async(request).get();
+HttpResponse response = client.execute(request).get();
 System.out.println(response.status());
 ```
 如上所示，`HttpClient`将分块读取文件内容并将其写入请求body中，对应请求的Content-Type为**application/octet-stream**。该情形适用于单个大文件内容作为原始body内容上传的情况。
@@ -29,7 +29,7 @@ final HttpRequest request = HttpRequest
         .attribute("address", "China")
         .build();
 
-HttpResponse response = client.async(request).get();
+HttpResponse response = client.execute(request).get();
 System.out.println(response.status());
 System.out.println(response.body().string(StandardCharsets.UTF_8));
 ```
