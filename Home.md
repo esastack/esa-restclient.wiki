@@ -29,6 +29,6 @@ final HttpClient client = HttpClient.create()
         .h2ClearTextUpgrade(true)
         .build();
 
-final HttpResponse response = client.async(HttpRequest.get("http://127.0.0.1:8081/").build()).get();
+final HttpResponse response = client.execute(HttpRequest.get("http://127.0.0.1:8081/").build()).get();
 logger.info(response.body().string(StandardCharsets.UTF_8));
 ```
