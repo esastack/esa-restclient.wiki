@@ -1,15 +1,7 @@
-### 说明
-`Interceptor`与用户行为相关，在每次主动调用execute()、async()等方法之后，Filter和实际网络请求发送之前，`Interceptor`的`proceed()`方法将会执行。
-
->**特别地，1.使用时可以通过`Interceptor`替换原始的`HttpRequest`和`HttpResponse`; 2.`HttpClient`内置的重试、重定向、100-expect-continue协商等功能通过`Interceptor`实现.**
-
->**2.多个拦截器之间通过`getOrder()`方法返回值区分执行顺序，值越小，优先级越高。**
-
 ### 使用方式
 #### 方式一：主动配置
 在构造`HttpClient`时传入自定义的`Interceptor`实例，如：
 ```java
-
 final HttpClient client = HttpClient.create().addInterceptor((request, next) -> {
     System.out.println("Interceptor");
     return next.proceed(request);
@@ -20,7 +12,12 @@ final HttpClient client = HttpClient.create().addInterceptor((request, next) -> 
 #### 方式二：Spi加载
 `HttpClient`支持通过Spi的方式加载`Interceptor`接口的实现类，使用时只需要按照Spi的加载规则将自定义的`Interceptor`放入指定的目录下即可。
 
-### 内置拦截器说明
+### 说明
+- 1.使用时可以通过`Interceptor`替换原始的`HttpRequest`和`HttpResponse`; 2.`HttpClient`内置的重试、重定向、100-expect-continue协商等功能通过`Interceptor`实现。
+
+- 2.多个拦截器之间通过`getOrder()`方法返回值区分执行顺序，值越小，优先级越高。
+
+### 内置拦截器
 #### 1. 100-expect-continue
 `HttpClient`内置了对100("expect-continue")响应码的支持，使用时只需要设置Client或者Request级别的expectContinueEnabled参数为false即可。
 
