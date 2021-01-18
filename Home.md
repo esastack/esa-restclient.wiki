@@ -18,7 +18,7 @@ It's so easy to get start with `ESA HttpClient`.
 ```xml
 <dependency>
     <groupId>io.esastack</groupId>
-    <artifactId>httpclient</artifactId>
+    <artifactId>httpclient-core</artifactId>
     <version>${esa-httpclient.version}</version>
 </dependency>
 ```
