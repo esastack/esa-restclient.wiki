@@ -49,44 +49,39 @@ public class FileHandler extends Handler {
 如上所示，自定义一个用于文件下载的Handler，并在构建`HttpClient`时传入该`FileHandler`。如下：
 ```java
 final HttpClient client = HttpClient.create()
-        .handler(new FileHandler())
         .readTimeout(5000).build();
-final HttpRequest request = HttpRequest.get("http://127.0.0.1:8080/abc").build();
+final HttpRequestFacade request = client.get("http://127.0.0.1:8080/abc").handler(new FileHandler());
 
-CompletableFuture<HttpResponse> response =  client.execute(request);
+final CompletableFuture<HttpResponse> response =  request.execute();
 
 response.whenComplete((rsp, th) -> System.out.println(rsp.status()));
 
-// Wait for complete
+// Wait until complete
 System.in.read();
 ```
-需要注意地是，当需要使用自定义的`Handler`来处理响应数据时必须使用`execute()`相关方法来执行请求。
 
 #### 方式二：自定义Handle
 
 除了自定义上述`Handler`之外，`HttpClient`提供了一种更优雅的流式写法来处理响应数据，使用示例如下：
 ```java
-final HttpClient client = HttpClient.create()
+final HttpClient client = HttpClient.create().readTimeout(5000).build();
+
+CompletableFuture<HttpResponse> response =  client.get("http://127.0.0.1:8080/abc")
         .handle((Handle h) -> {
             h.onData((Buffer buf) -> {
                 System.out.println("Received response data: " + buf.readableBytes());
             })
-            .onTrailer((HttpHeaders trailers) -> h.trailers().add(trailers))
-            .onEnd((Void v) -> {
-                System.out.println("Response end");
-            })
-            .onError((Throwable t) -> System.out.println("Unexpected error: " + t.getMessage()));
-        })
-        .readTimeout(5000).build();
-final HttpRequest request = HttpRequest.get("http://127.0.0.1:8080/abc").build();
-
-CompletableFuture<HttpResponse> response =  client.execute(request);
+                    .onTrailer((HttpHeaders trailers) -> h.trailers().add(trailers))
+                    .onEnd((Void v) -> {
+                        System.out.println("Response end");
+                    })
+                    .onError((Throwable t) -> System.out.println("Unexpected error: " + t.getMessage()));
+        }).execute();
 
 response.whenComplete((rsp, th) -> System.out.println(rsp.status()));
 
-// Wait for complete
+// Wait until complete
 System.in.read();
 
 ```
 如上所示，当接收到请求数据时会调用用户自定义的`Handle`来处理。
-需要注意地是，当需要使用自定义的`Handler`来处理响应数据时必须使用`execute()`相关方法来执行请求。
