@@ -5,7 +5,7 @@
 ```java
 final HttpClient client = HttpClient.ofDefault();
 
-final ChunkRequest request = client.prepare("http://127.0.0.1:8080/").build();
+final ChunkRequest request = client.post("http://127.0.0.1:8080/").segment();
 
 for (int i = 0; i < 100; i++) {
     // request.isWritable（）判断适用于较大内容的分块写
@@ -16,7 +16,7 @@ for (int i = 0; i < 100; i++) {
     }
 }
 
-HttpResponse response = request.end("It's end".getBytes());
+HttpResponse response = request.end("It's end".getBytes()).get();
 System.out.println(response.status());
 System.out.println(response.body().string(StandardCharsets.UTF_8));
 ```
