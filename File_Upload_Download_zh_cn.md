@@ -9,10 +9,10 @@
 ##### 情形一：不使用Multipart编码
 ```java
 final HttpClient client = HttpClient.ofDefault();
-final HttpRequest request = HttpRequest.post("http://127.0.0.1:8080/abc")
-        .file(new File("xxxxx")).build();
-
-HttpResponse response = client.execute(request).get();
+HttpResponse response = client.post("http://127.0.0.1:8080/abc")
+        .body(new File("xxxxx"))
+        .execute()
+        .get();
 System.out.println(response.status());
 ```
 如上所示，`HttpClient`将分块读取文件内容并将其写入请求body中，对应请求的Content-Type为**application/octet-stream**。该情形适用于单个大文件内容作为原始body内容上传的情况。
@@ -22,14 +22,13 @@ System.out.println(response.status());
 final HttpClient client = HttpClient.ofDefault();
 
 File file = new File("xxxxx");
-final HttpRequest request = HttpRequest
-        .multipart("http://127.0.0.1:9997/file/upload")
+final MultipartRequest request = client.post("http://127.0.0.1:9997/file/upload")
+        .multipart()
         .file("file", file)
-        .attribute("name", "LiMing")
-        .attribute("address", "China")
-        .build();
+        .attr("name", "LiMing")
+        .attr("address", "China");
 
-HttpResponse response = client.execute(request).get();
+HttpResponse response = request.execute().get();
 System.out.println(response.status());
 System.out.println(response.body().string(StandardCharsets.UTF_8));
 ```
