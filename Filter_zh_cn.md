@@ -11,7 +11,7 @@
 final HttpClient client = HttpClient.create().addRequestFilter((request, ctx) -> {  // 仅处理Request
     System.out.println("Request Filter");
     return CompletableFuture.completedFuture(null);
-}).addResponseFilter((response, ctx) -> {   // 仅处理Response
+}).addResponseFilter((request, response, ctx) -> {   // 仅处理Response
     System.out.println("Response Filter");
     return CompletableFuture.completedFuture(null);
 }).addFilter(new DuplexFilter() {   // 同时处理Request和Response
@@ -22,7 +22,7 @@ final HttpClient client = HttpClient.create().addRequestFilter((request, ctx) ->
     }
 
     @Override
-    public CompletableFuture<Void> doFilter(HttpResponse response, FilterContext ctx) {
+    public CompletableFuture<Void> doFilter(HttpRequest request, HttpResponse response, FilterContext ctx) {
         System.out.println("Response Filter(Duplex)");
         return CompletableFuture.completedFuture(null);
     }
