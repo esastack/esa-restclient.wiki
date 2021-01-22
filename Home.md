@@ -2,7 +2,6 @@
 ESA HttpClient is an asynchronous event-driven http client based on netty which supports:
 - Http1/H2/H2cUpgrade
 - Https
-- HAProxy
 - Epoll/NIO
 - Interceptor
 - Filter
