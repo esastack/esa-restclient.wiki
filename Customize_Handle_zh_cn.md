@@ -71,11 +71,11 @@ CompletableFuture<HttpResponse> response =  client.get("http://127.0.0.1:8080/ab
             h.onData((Buffer buf) -> {
                 System.out.println("Received response data: " + buf.readableBytes());
             })
-                    .onTrailer((HttpHeaders trailers) -> h.trailers().add(trailers))
-                    .onEnd((Void v) -> {
-                        System.out.println("Response end");
-                    })
-                    .onError((Throwable t) -> System.out.println("Unexpected error: " + t.getMessage()));
+             .onTrailer((HttpHeaders trailers) -> h.trailers().add(trailers))
+             .onEnd((Void v) -> {
+                 System.out.println("Response end");
+             })
+             .onError((Throwable t) -> System.out.println("Unexpected error: " + t.getMessage()));
         }).execute();
 
 response.whenComplete((rsp, th) -> System.out.println(rsp.status()));
